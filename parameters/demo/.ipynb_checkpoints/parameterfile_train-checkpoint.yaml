@@ -1,0 +1,353 @@
+experiment:
+  target_folder: ./runs/
+  name: spatial_ncde_demo
+  save: true
+  seed: 1994
+  device: cpu
+model:
+  family: SpatialNCDE
+  dimensions: 2
+  pretrained: false
+  precursor: null
+  initial:
+    type: linear
+    input_dim: 3
+    output_dim: 128
+    layer_dims:
+    - 128
+    - 256
+    - 512
+    - 256
+  CDE:
+    type: linear
+    input_channels: 3
+    hidden_dim: 128
+    layer_dims:
+    - 128
+    - 256
+    - 512
+    - 256
+    interpolation: cubic
+    atol: 1.0e-05
+    rtol: 0.001
+    scheduler:
+      milestones:
+      - 30
+      - 60
+      gamma: 0.5
+  readout:
+    pretrained: {}
+    type: UNet2d
+    input_channels: 128
+    output_channels: 4
+    forward_padding: 4
+    min_patch_size: 4
+    batch_norm: true
+qmri_fit:
+  model: IVIM
+  simulation_method: sigmoid
+  parameter_ranges:
+    D:
+    - 0.0003
+    - 0.0035
+    Dp:
+    - 0.005
+    - 0.1
+    f:
+    - 0.0
+    - 0.75
+    S0:
+    - 0.9
+    - 1.1
+training:
+  model_checkpoint_interval: 10
+  early_stopping_threshold: 100
+  precursor_warmup: 0
+  batch_size: 32
+  epochs: 500
+  steps_per_epoch: 100
+  patch_size: 16
+  forward_padding: 4
+  excl_dim: 2
+  bval_norm: 0.01
+  multi_channel: true
+  live_sampling: true
+  ivim_masking: true
+  bval_masking: true
+  subsample_bvals: false
+  parameter_maps: true
+  bval_cap: false
+  optimizer:
+    type: adam
+    learning_rate: 0.0001
+    scheduler:
+      scheduler: multistep
+      milestones:
+      - 40
+      - 70
+      gamma: 0.5
+  loss:
+    MSE:
+      reduction: none
+      optimize: true
+  loss_scaling:
+    ivim_scaling: true
+    bval_scaling: false
+    sequence_scaling: true
+    bval_weighting_capped: false
+  metrics: {}
+validation:
+  validation_steps: 100
+  patch_size: 16
+  excl_dim: 2
+  batch_size: 8
+data:
+  simulation:
+    train:
+    - name: simulation_train
+      patches: true
+      patch_size:
+      - 48
+      - 48
+      - 1
+      res:
+      - 6
+      - 6
+      - 1
+      weighted:
+        shared_coeff_weight: 0.5
+        param_coeff_weight: 0.5
+      binning:
+        n_bins:
+        - 3
+        - 5
+        mix_bins: true
+        method: perlin
+        bin_ranges:
+        - low: 0.0
+          high: 0.25
+        - low: 0.15
+          high: 0.45
+        - low: 0.35
+          high: 0.65
+        - low: 0.55
+          high: 0.85
+        - low: 0.75
+          high: 1.0
+        bin_distribution:
+          D: null
+          Dp: null
+          S0: null
+          f:
+          - 0.225
+          - 0.225
+          - 0.225
+          - 0.225
+          - 0.1
+      qmri: IVIM
+      SNR:
+      - 30
+      - 40
+      samples: 1
+      fixed: true
+      bvalues:
+      - 0
+      - 1
+      - 2
+      - 5
+      - 10
+      - 20
+      - 30
+      - 40
+      - 50
+      - 75
+      - 100
+      - 150
+      - 200
+      - 300
+      - 400
+      - 500
+      - 600
+      - 700
+      simulation_method: sigmoid
+      parameter_ranges:
+        D:
+        - 0.0003
+        - 0.0035
+        Dp:
+        - 0.005
+        - 0.1
+        f:
+        - 0
+        - 0.75
+        S0:
+        - 0.9
+        - 1.1
+      structured:
+        nb_patients: 1
+        samples_per_patient: 1
+        sort_on_xvals: true
+        sort_on_SNR: true
+    validation:
+    - name: simulation_val
+      patches: true
+      patch_size:
+      - 48
+      - 48
+      - 1
+      res:
+      - 6
+      - 6
+      - 1
+      weighted:
+        shared_coeff_weight: 1
+        param_coeff_weight: 0.5
+      binning:
+        n_bins:
+        - 3
+        - 5
+        mix_bins: true
+        method: perlin
+        bin_ranges:
+        - low: 0.0
+          high: 0.25
+        - low: 0.15
+          high: 0.45
+        - low: 0.35
+          high: 0.65
+        - low: 0.55
+          high: 0.85
+        - low: 0.75
+          high: 1.0
+        bin_distribution:
+          D: null
+          Dp: null
+          S0: null
+          f:
+          - 0.225
+          - 0.225
+          - 0.225
+          - 0.225
+          - 0.1
+      qmri: IVIM
+      SNR:
+      - 30
+      - 40
+      samples: 1
+      fixed: true
+      bvalues:
+      - 0
+      - 1
+      - 2
+      - 5
+      - 10
+      - 20
+      - 30
+      - 40
+      - 50
+      - 75
+      - 100
+      - 150
+      - 200
+      - 300
+      - 400
+      - 500
+      - 600
+      - 700
+      simulation_method: sigmoid
+      parameter_ranges:
+        D:
+        - 0.0003
+        - 0.0035
+        Dp:
+        - 0.005
+        - 0.1
+        f:
+        - 0
+        - 0.75
+        S0:
+        - 0.9
+        - 1.1
+      structured:
+        nb_patients: 1
+        samples_per_patient: 1
+        sort_on_xvals: true
+        sort_on_SNR: true
+    test: []
+  in_vivo_sim:
+    train: []
+    validation: []
+    test: []
+  in_vivo:
+    train: []
+    validation: []
+    test: []
+preprocessing:
+  utils.data_processing.processors.NormalizeSignals.NormalizeSignals:
+    processing_parameters:
+      xval_threshold: 0.01
+    inclusion_parameters:
+      include_type:
+      - simulation
+      include_application:
+      - train
+      - validation
+      - test
+      include_study:
+      - simulation_train
+      - simulation_val
+  utils.data_processing.processors.NormalizeXvals.NormalizeXvals:
+    processing_parameters:
+      normalization_factor: 0.01
+    inclusion_parameters:
+      include_type:
+      - simulation
+      include_application:
+      - train
+      - validation
+      - test
+      include_study:
+      - simulation_train
+      - simulation_val
+  utils.data_processing.processors.SortSignalOnXval.SortSignalOnXval:
+    processing_parameters: {}
+    inclusion_parameters:
+      include_type:
+      - simulation
+      include_application:
+      - train
+      - validation
+      - test
+      include_study:
+      - simulation_train
+      - simulation_val
+  utils.data_processing.processors.StrictSignalCuration.StrictSignalCuration:
+    processing_parameters:
+      qmri_application: IVIM
+      xval_norm: 0.01
+      excl_norm: 0.8
+      bound: 0.8
+      parameter_ranges:
+        D:
+        - 0.0003
+        - 0.0035
+        Dp:
+        - 0.005
+        - 0.1
+        f:
+        - 0
+        - 0.75
+        S0:
+        - 0.9
+        - 1.1
+    inclusion_parameters:
+      include_type:
+      - simulation
+      include_application:
+      - train
+      - validation
+      - test
+      include_study:
+      - simulation_train
+      - simulation_val
+device: cpu

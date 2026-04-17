@@ -1,0 +1,241 @@
+data:
+  simulation:
+    train:
+    - name: simulation_evaluate
+      patches: true
+      patch_size:
+      - 48
+      - 48
+      - 1
+      res:
+      - 6
+      - 6
+      - 1
+      weighted:
+        shared_coeff_weight: 0.5
+        param_coeff_weight: 0.5
+      binning:
+        n_bins:
+        - 3
+        - 5
+        mix_bins: true
+        method: perlin
+        bin_ranges:
+        - low: 0.0
+          high: 0.25
+        - low: 0.15
+          high: 0.45
+        - low: 0.35
+          high: 0.65
+        - low: 0.55
+          high: 0.85
+        - low: 0.75
+          high: 1.0
+        bin_distribution:
+          D: null
+          Dp: null
+          S0: null
+          f:
+          - 0.225
+          - 0.225
+          - 0.225
+          - 0.225
+          - 0.1
+      qmri: IVIM
+      SNR:
+      - 30
+      - 40
+      samples: 1
+      fixed: true
+      vis: true
+      spatial_noise: false
+      spatial_res: [ 12, 12 ]
+      bvalues:
+      - 0
+      - 1
+      - 2
+      - 5
+      - 10
+      - 20
+      - 30
+      - 40
+      - 50
+      - 75
+      - 100
+      - 150
+      - 200
+      - 300
+      - 400
+      - 500
+      - 600
+      - 700
+      simulation_method: sigmoid
+      parameter_ranges:
+        D:
+        - 0.0003
+        - 0.0035
+        Dp:
+        - 0.005
+        - 0.1
+        f:
+        - 0
+        - 0.75
+        S0:
+        - 0.9
+        - 1.1
+      structured:
+        nb_patients: 1
+        samples_per_patient: 1
+        sort_on_xvals: true
+        sort_on_SNR: true
+    validation:
+    - name: simulation_val
+      patches: true
+      patch_size:
+      - 48
+      - 48
+      - 1
+      res:
+      - 6
+      - 6
+      - 1
+      weighted:
+        shared_coeff_weight: 1
+        param_coeff_weight: 0.5
+      binning:
+        n_bins:
+        - 3
+        - 5
+        mix_bins: true
+        method: perlin
+        bin_ranges:
+        - low: 0.0
+          high: 0.25
+        - low: 0.15
+          high: 0.45
+        - low: 0.35
+          high: 0.65
+        - low: 0.55
+          high: 0.85
+        - low: 0.75
+          high: 1.0
+        bin_distribution:
+          D: null
+          Dp: null
+          S0: null
+          f:
+          - 0.225
+          - 0.225
+          - 0.225
+          - 0.225
+          - 0.1
+      qmri: IVIM
+      SNR:
+      - 30
+      - 40
+      samples: 1
+      fixed: true
+      vis: true
+      spatial_noise: false
+      spatial_res: [12, 12]
+      bvalues:
+      - 0
+      - 1
+      - 2
+      - 5
+      - 10
+      - 20
+      - 30
+      - 40
+      - 50
+      - 75
+      - 100
+      - 150
+      - 200
+      - 300
+      - 400
+      - 500
+      - 600
+      - 700
+      simulation_method: sigmoid
+      parameter_ranges:
+        D:
+        - 0.0003
+        - 0.0035
+        Dp:
+        - 0.005
+        - 0.1
+        f:
+        - 0
+        - 0.75
+        S0:
+        - 0.9
+        - 1.1
+      structured:
+        nb_patients: 1
+        samples_per_patient: 1
+        sort_on_xvals: true
+        sort_on_SNR: true
+    test: []
+  in_vivo_sim:
+    train: []
+    validation: []
+    test: []
+  in_vivo:
+    train: []
+    validation: []
+    test: []
+preprocessing:
+  utils.data_processing.processors.NormalizeSignals.NormalizeSignals:
+    processing_parameters:
+      xval_threshold: 0.01
+    inclusion_parameters:
+      include_type: [ 'simulation', 'in_vivo' ]
+      include_application: [ 'train', 'validation', 'test' ]
+      include_study: ["simulation_evaluate"]
+  utils.data_processing.processors.SortSignalOnXval.SortSignalOnXval:
+    processing_parameters: { }
+    inclusion_parameters:
+      include_type: [ 'simulation', 'in_vivo' ]
+      include_application: [ 'train', 'validation', 'test' ]
+      include_study: ["simulation_evaluate"]
+  utils.data_processing.processors.AverageSignalsOfEqualXvals.AverageSignalsOfEqualXvals:
+    processing_parameters: { }
+    inclusion_parameters:
+      include_type: [ 'simulation', 'in_vivo' ]
+      include_application: [ 'train', 'validation', 'test' ]
+      include_study: ["simulation_evaluate"]
+  utils.data_processing.processors.NormalizeXvals.NormalizeXvals:
+    processing_parameters:
+      normalization_factor: 0.01
+    inclusion_parameters:
+      include_type: [ 'simulation', 'in_vivo' ]
+      include_application: [ 'train', 'validation', 'test' ]
+      include_study: ["simulation_evaluate"]
+
+qmri_fit:
+  model: "IVIM"
+  simulation_method: "sigmoid"
+  parameter_ranges:
+    D: [ 0.0003, 0.0035 ]
+    Dp: [ 0.005, 0.1 ]  #[0.05, 0.1]
+    f: [ 0.05, 0.95 ]  #[0.03, 0.25]
+    S0: [ 0.9, 1.1 ]
+
+experiment:
+  path_to_run: "" # Which model to use
+  target_folder: "./runs/" # Where to save the parameter maps
+  save_name: "maps.pckl" # Save name
+  device: "gpu"
+  tmp: false
+  tmp_unet: false
+  debug: false
+  save_per_scan: true
+  LSQ: false
+  base_model: false
+
+visualization:
+  excl_dim: 2
+  patch_size: 0
+  batch_size: 1
+

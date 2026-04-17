@@ -1,0 +1,79 @@
+plotting:
+  sequence_boxplot:
+    study: "simulation"
+    metric: "NRMSE"
+    pid: "P1"
+    models:
+      LSQ_100:
+        - "/home/rnga/rsoort/my-scratch/runs/LSQ/results/results_100.pckl"
+      LSQ_75:
+        - "/home/rnga/rsoort/my-scratch/runs/LSQ/results/results_75.pckl"
+      LSQ_50:
+        - "/home/rnga/rsoort/my-scratch/runs/LSQ/results/results_50.pckl"
+      LSQ_25:
+        - "/home/rnga/rsoort/my-scratch/runs/LSQ/results/results_25.pckl"
+      IVIMNet_100:
+        - "/home/rnga/rsoort/my-scratch/runs/IVIMNet/Simulation/Supervised/IVIMNet_Simulation_Supervised_100/results/results_100.pckl"
+      IVIMNet_75:
+        - "/home/rnga/rsoort/my-scratch/runs/IVIMNet/Simulation/Supervised/IVIMNet_Simulation_Supervised_75/results/results_75.pckl"
+      IVIMNet_50:
+        - "/home/rnga/rsoort/my-scratch/runs/IVIMNet/Simulation/Supervised/IVIMNet_Simulation_Supervised_50/results/results_50.pckl"
+      IVIMNet_25:
+        - "/home/rnga/rsoort/my-scratch/runs/IVIMNet/Simulation/Supervised/IVIMNet_Simulation_Supervised_25/results/results_25.pckl"
+      IVIMNet_PI_100:
+        - "/home/rnga/rsoort/my-scratch/runs/IVIMNet/Simulation/Physics_Informed/IVIMNet_Simulation_PI_100/results/results_100.pckl"
+      IVIMNet_PI_75:
+        - "/home/rnga/rsoort/my-scratch/runs/IVIMNet/Simulation/Physics_Informed/IVIMNet_Simulation_PI_75/results/results_75.pckl"
+      IVIMNet_PI_50:
+        - "/home/rnga/rsoort/my-scratch/runs/IVIMNet/Simulation/Physics_Informed/IVIMNet_Simulation_PI_50/results/results_50.pckl"
+      IVIMNet_PI_25:
+        - "/home/rnga/rsoort/my-scratch/runs/IVIMNet/Simulation/Physics_Informed/IVIMNet_Simulation_PI_25/results/results_25.pckl"
+      1D_NCDE_100:
+        - "/home/rnga/rsoort/my-scratch/runs/1D_NCDE/Simulation/Supervised/1D_simulation_seed_15/results/results_100.pckl"
+      1D_NCDE_75:
+        - "/home/rnga/rsoort/my-scratch/runs/1D_NCDE/Simulation/Supervised/1D_simulation_seed_15/results/results_75.pckl"
+      1D_NCDE_50:
+        - "/home/rnga/rsoort/my-scratch/runs/1D_NCDE/Simulation/Supervised/1D_simulation_seed_15/results/results_50.pckl"
+      1D_NCDE_25:
+        - "/home/rnga/rsoort/my-scratch/runs/1D_NCDE/Simulation/Supervised/1D_simulation_seed_15/results/results_25.pckl"
+      1D_NCDE_PI_100:
+        - "/home/rnga/rsoort/my-scratch/runs/1D_NCDE/Simulation/Physics_Informed/1D_NCDE_Simulation_PI/results/results_100.pckl"
+      1D_NCDE_PI_75:
+        - "/home/rnga/rsoort/my-scratch/runs/1D_NCDE/Simulation/Physics_Informed/1D_NCDE_Simulation_PI/results/results_75.pckl"
+      1D_NCDE_PI_50:
+        - "/home/rnga/rsoort/my-scratch/runs/1D_NCDE/Simulation/Physics_Informed/1D_NCDE_Simulation_PI/results/results_50.pckl"
+      1D_NCDE_PI_25:
+        - "/home/rnga/rsoort/my-scratch/runs/1D_NCDE/Simulation/Physics_Informed/1D_NCDE_Simulation_PI/results/results_25.pckl"
+      UNet_100:
+        - "/home/rnga/rsoort/my-scratch/runs/UNet/Simulation/Supervised/2D_UNet_Simulation_supervised_100/results/results_100.pckl"
+      UNet_75:
+        - "/home/rnga/rsoort/my-scratch/runs/UNet/Simulation/Supervised/2D_UNet_Simulation_supervised_75/results/results_75.pckl"
+      UNet_50:
+        - "/home/rnga/rsoort/my-scratch/runs/UNet/Simulation/Supervised/2D_UNet_Simulation_supervised_50/results/results_50.pckl"
+      UNet_25:
+        - "/home/rnga/rsoort/my-scratch/runs/UNet/Simulation/Supervised/2D_UNet_Simulation_supervised_25/results/results_25.pckl"
+      UNet_PI_100:
+        - "/home/rnga/rsoort/my-scratch/runs/UNet/Simulation/Physics_Informed/2D_UNet_Simulation_PI_100/results/results_100.pckl"
+      UNet_PI_75:
+        - "/home/rnga/rsoort/my-scratch/runs/UNet/Simulation/Physics_Informed/2D_UNet_Simulation_PI_75/results/results_75.pckl"
+      UNet_PI_50:
+        - "/home/rnga/rsoort/my-scratch/runs/UNet/Simulation/Physics_Informed/2D_UNet_Simulation_PI_50/results/results_50.pckl"
+      UNet_PI_25:
+        - "/home/rnga/rsoort/my-scratch/runs/UNet/Simulation/Physics_Informed/2D_UNet_Simulation_PI_25/results/results_25.pckl"
+      2D_NCDE_100:
+        - "/home/rnga/rsoort/my-scratch/runs/2D_NCDE/Simulation/Supervised/2D_simulation_seed_15/results/results_100.pckl"
+      2D_NCDE_75:
+        - "/home/rnga/rsoort/my-scratch/runs/2D_NCDE/Simulation/Supervised/2D_simulation_seed_15/results/results_75.pckl"
+      2D_NCDE_50:
+        - "/home/rnga/rsoort/my-scratch/runs/2D_NCDE/Simulation/Supervised/2D_simulation_seed_15/results/results_50.pckl"
+      2D_NCDE_25:
+        - "/home/rnga/rsoort/my-scratch/runs/2D_NCDE/Simulation/Supervised/2D_simulation_seed_15/results/results_25.pckl"
+      2D_NCDE_PI_100:
+        - "/home/rnga/rsoort/my-scratch/runs/2D_NCDE/Simulation/Physics_Informed/2D_NCDE_Simulation_PI/results/results_100.pckl"
+      2D_NCDE_PI_75:
+        - "/home/rnga/rsoort/my-scratch/runs/2D_NCDE/Simulation/Physics_Informed/2D_NCDE_Simulation_PI/results/results_75.pckl"
+      2D_NCDE_PI_50:
+        - "/home/rnga/rsoort/my-scratch/runs/2D_NCDE/Simulation/Physics_Informed/2D_NCDE_Simulation_PI/results/results_50.pckl"
+      2D_NCDE_PI_25:
+        - "/home/rnga/rsoort/my-scratch/runs/2D_NCDE/Simulation/Physics_Informed/2D_NCDE_Simulation_PI/results/results_25.pckl"
+

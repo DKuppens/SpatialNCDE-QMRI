@@ -1,0 +1,426 @@
+data:
+  simulation:
+    train:
+      - name: "simulation_SNR5"
+        patches: true # Whether to use spatial simulation
+        patch_size: [ 48, 48, 1 ] # Patch size
+        res: [ 6, 6, 1 ] # Scale parameter of perlin noise
+        weighted:
+          shared_coeff_weight: 1
+          param_coeff_weight: 0
+        binning:
+          n_bins: [ 3, 5 ] # The bounds on the number of regions that can occur in a map
+          mix_bins: true
+          method: "perlin" # "replace
+          bin_ranges:
+            - low: 0.0
+              high: 0.25
+            - low: 0.15
+              high: 0.45
+            - low: 0.35
+              high: 0.65
+            - low: 0.55
+              high: 0.85
+            - low: 0.75
+              high: 1.0
+          bin_distribution:
+            D: null
+            Dp: null
+            S0: null
+            f: [ 0.225, 0.225, 0.225, 0.225 , 0.1 ]
+        qmri: "IVIM"
+        SNR: [ 5, 17 ]
+        samples: 200
+        fixed: true
+        bvalues: [ 0, 1, 2, 5, 10, 20, 30, 40, 50, 75, 100, 150, 200, 300, 400, 500, 600, 700 ] # Anchor values
+        simulation_method: "sigmoid"
+        parameter_ranges:
+          D: [ 0.0003, 0.0035 ]
+          Dp: [ 0.005, 0.1 ]  #[0.05, 0.1]
+          f: [ 0, 0.75 ]  #[0.03, 0.25]
+          S0: [ 0.9, 1.1 ]
+        structured:
+          # nb patients equal to number of samples, number samples equals 1
+          nb_patients: 200
+          samples_per_patient: 1
+          sort_on_xvals: true
+          sort_on_SNR: true
+      - name: "simulation_SNR10"
+        patches: true
+        patch_size: [ 48, 48, 1 ]
+        res: [ 6, 6, 1 ]
+        weighted:
+          shared_coeff_weight: 1
+          param_coeff_weight: 0
+        binning:
+          n_bins: [ 3, 5 ]
+          mix_bins: true
+          method: "perlin" # "replace
+          bin_ranges:
+            - low: 0.0
+              high: 0.25
+            - low: 0.15
+              high: 0.45
+            - low: 0.35
+              high: 0.65
+            - low: 0.55
+              high: 0.85
+            - low: 0.75
+              high: 1.0
+          bin_distribution:
+            D: null
+            Dp: null
+            S0: null
+            f: [ 0.225, 0.225, 0.225, 0.225 , 0.1 ]
+        qmri: "IVIM"
+        SNR: [ 10, 20 ]
+        samples: 200
+        fixed: true
+        bvalues: [ 0, 1, 2, 5, 10, 20, 30, 40, 50, 75, 100, 150, 200, 300, 400, 500, 600, 700 ] # Anchor values
+        simulation_method: "sigmoid"
+        parameter_ranges:
+          D: [ 0.0003, 0.0035 ]
+          Dp: [ 0.005, 0.1 ]  #[0.05, 0.1]
+          f: [ 0, 0.75 ]  #[0.03, 0.25]
+          S0: [ 0.9, 1.1 ]
+        structured:
+          # nb patients equal to number of samples, number samples equals 1
+          nb_patients: 200
+          samples_per_patient: 1
+          sort_on_xvals: true
+          sort_on_SNR: true
+      - name: "simulation_SNR20"
+        patches: true
+        patch_size: [ 48, 48, 1 ]
+        res: [ 6, 6, 1 ]
+        weighted:
+          shared_coeff_weight: 1
+          param_coeff_weight: 0
+        binning:
+          n_bins: [ 3, 5 ]
+          mix_bins: true
+          method: "perlin" # "replace
+          bin_ranges:
+            - low: 0.0
+              high: 0.25
+            - low: 0.15
+              high: 0.45
+            - low: 0.35
+              high: 0.65
+            - low: 0.55
+              high: 0.85
+            - low: 0.75
+              high: 1.0
+          bin_distribution:
+            D: null
+            Dp: null
+            S0: null
+            f: [ 0.225, 0.225, 0.225, 0.225 , 0.1 ]
+        qmri: "IVIM"
+        SNR: [ 20, 30 ]
+        samples: 200
+        fixed: true
+        bvalues: [ 0, 1, 2, 5, 10, 20, 30, 40, 50, 75, 100, 150, 200, 300, 400, 500, 600, 700 ] # Anchor values
+        simulation_method: "sigmoid"
+        parameter_ranges:
+          D: [ 0.0003, 0.0035 ]
+          Dp: [ 0.005, 0.1 ]  #[0.05, 0.1]
+          f: [ 0, 0.75 ]  #[0.03, 0.25]
+          S0: [ 0.9, 1.1 ]
+        structured:
+          # nb patients equal to number of samples, number samples equals 1
+          nb_patients: 200
+          samples_per_patient: 1
+          sort_on_xvals: true
+          sort_on_SNR: true
+      - name: "simulation_SNR30"
+        patches: true
+        patch_size: [ 48, 48, 1 ]
+        res: [ 6, 6, 1 ]
+        weighted:
+          shared_coeff_weight: 1
+          param_coeff_weight: 0
+        binning:
+          n_bins: [ 3, 5 ]
+          mix_bins: true
+          method: "perlin" # "replace
+          bin_ranges:
+            - low: 0.0
+              high: 0.25
+            - low: 0.15
+              high: 0.45
+            - low: 0.35
+              high: 0.65
+            - low: 0.55
+              high: 0.85
+            - low: 0.75
+              high: 1.0
+          bin_distribution:
+            D: null
+            Dp: null
+            S0: null
+            f: [ 0.225, 0.225, 0.225, 0.225 , 0.1 ]
+        qmri: "IVIM"
+        SNR: [ 30, 40 ]
+        samples: 200
+        fixed: true
+        bvalues: [ 0, 1, 2, 5, 10, 20, 30, 40, 50, 75, 100, 150, 200, 300, 400, 500, 600, 700 ] # Anchor values
+        simulation_method: "sigmoid"
+        parameter_ranges:
+          D: [ 0.0003, 0.0035 ]
+          Dp: [ 0.005, 0.1 ]  #[0.05, 0.1]
+          f: [ 0, 0.75 ]  #[0.03, 0.25]
+          S0: [ 0.9, 1.1 ]
+        structured:
+          # nb patients equal to number of samples, number samples equals 1
+          nb_patients: 200
+          samples_per_patient: 1
+          sort_on_xvals: true
+          sort_on_SNR: true
+      - name: "simulation_SNR40"
+        patches: true
+        patch_size: [ 48, 48, 1 ]
+        res: [ 6, 6, 1 ]
+        weighted:
+          shared_coeff_weight: 1
+          param_coeff_weight: 0
+        binning:
+          n_bins: [ 3, 5 ]
+          mix_bins: true
+          method: "perlin" # "replace
+          bin_ranges:
+            - low: 0.0
+              high: 0.25
+            - low: 0.15
+              high: 0.45
+            - low: 0.35
+              high: 0.65
+            - low: 0.55
+              high: 0.85
+            - low: 0.75
+              high: 1.0
+          bin_distribution:
+            D: null
+            Dp: null
+            S0: null
+            f: [ 0.225, 0.225, 0.225, 0.225 , 0.1 ]
+        qmri: "IVIM"
+        SNR: [ 40, 50 ]
+        samples: 200
+        fixed: true
+        bvalues: [ 0, 1, 2, 5, 10, 20, 30, 40, 50, 75, 100, 150, 200, 300, 400, 500, 600, 700 ] # Anchor values
+        simulation_method: "sigmoid"
+        parameter_ranges:
+          D: [ 0.0003, 0.0035 ]
+          Dp: [ 0.005, 0.1 ]  #[0.05, 0.1]
+          f: [ 0, 0.75 ]  #[0.03, 0.25]
+          S0: [ 0.9, 1.1 ]
+        structured:
+          # nb patients equal to number of samples, number samples equals 1
+          nb_patients: 200
+          samples_per_patient: 1
+          sort_on_xvals: true
+          sort_on_SNR: true
+
+    validation:
+      - name: "simulation_val"
+        patches: true
+        patch_size: [ 48, 48, 1 ]
+        res: [ 6, 6, 1 ]
+        weighted:
+          shared_coeff_weight: 1
+          param_coeff_weight: 0
+        binning:
+          n_bins: [ 3, 5 ]
+          mix_bins: true
+          method: "perlin" # "replace
+          bin_ranges:
+            - low: 0.0
+              high: 0.25
+            - low: 0.15
+              high: 0.45
+            - low: 0.35
+              high: 0.65
+            - low: 0.55
+              high: 0.85
+            - low: 0.75
+              high: 1.0
+          bin_distribution:
+            D: null
+            Dp: null
+            S0: null
+            f: [ 0.225, 0.225, 0.225, 0.225 , 0.1 ]
+        qmri: "IVIM"
+        SNR: [ 20, 50 ]
+        samples: 50
+        fixed: true
+        bvalues: [ 0, 1, 2, 5, 10, 20, 30, 40, 50, 75, 100, 150, 200, 300, 400, 500, 600, 700 ] # Anchor values
+        simulation_method: "sigmoid"
+        parameter_ranges:
+          D: [ 0.0003, 0.0035 ]
+          Dp: [ 0.005, 0.1 ]  #[0.05, 0.1]
+          f: [ 0, 0.75 ]  #[0.03, 0.25]
+          S0: [ 0.9, 1.1 ]
+        structured:
+          nb_patients: 50
+          samples_per_patient: 1
+          sort_on_xvals: true
+          sort_on_SNR: true
+    test: []
+  in_vivo:
+    train: []
+    validation: []
+    test: []
+
+preprocessing:
+  utils.data_processing.processors.NormalizeSignals.NormalizeSignals:
+    processing_parameters:
+      xval_threshold: 0.01
+    inclusion_parameters:
+      include_type: ['simulation']
+      include_application: ['train', 'validation', 'test']
+      include_study: [
+        "simulation_SNR5",
+        "simulation_SNR10",
+        "simulation_SNR20",
+        "simulation_SNR30",
+        "simulation_SNR40",
+        "simulation_val",
+      ]
+  utils.data_processing.processors.NormalizeXvals.NormalizeXvals:
+    processing_parameters:
+      normalization_factor: 0.01 # Needs to be the same as norm factor in signal curation and training component
+    inclusion_parameters:
+      include_type: [ 'simulation' ]
+      include_application: [ 'train', 'validation', 'test' ]
+      include_study: [
+        "simulation_SNR5",
+        "simulation_SNR10",
+        "simulation_SNR20",
+        "simulation_SNR30",
+        "simulation_SNR40",
+        "simulation_val",
+      ]
+  utils.data_processing.processors.SortSignalOnXval.SortSignalOnXval:
+    processing_parameters: {}
+    inclusion_parameters:
+      include_type: [ 'simulation' ]
+      include_application: [ 'train', 'validation', 'test' ]
+      include_study: [
+        "simulation_SNR5",
+        "simulation_SNR10",
+        "simulation_SNR20",
+        "simulation_SNR30",
+        "simulation_SNR40",
+        "simulation_val",
+      ]
+  utils.data_processing.processors.StrictSignalCuration.StrictSignalCuration:
+    processing_parameters:
+      qmri_application: "IVIM"
+      xval_norm: 0.01
+      excl_norm: 0.8
+      bound: 0.8
+      parameter_ranges:
+        D: [ 0.0003, 0.0035 ]
+        Dp: [ 0.005, 0.1 ]  #[0.05, 0.1]
+        f: [ 0, 0.75 ]  #[0.03, 0.25]
+        S0: [ 0.9, 1.1 ]
+    inclusion_parameters:
+      include_type: [ 'simulation' ]
+      include_application: [ 'train', 'validation', 'test' ]
+      include_study: [
+        "simulation_SNR5",
+        "simulation_SNR10",
+        "simulation_SNR20",
+        "simulation_SNR30",
+        "simulation_SNR40",
+        "simulation_val",
+      ]
+
+model:
+  family: '1dNCDE'
+  dimensions: 1
+  pretrained: false
+  precursor: null
+  initial:
+    type: "linear" # The type of initial network to use
+    input_dim: 3 # Number of input dimensions
+    output_dim: 128 # Output dimensionality of initial network
+    layer_dims: [128, 256, 512, 256] # Output dimensions of the hidden layers
+  CDE:
+    type: "linear" # The type of network to use for the CDE
+    input_channels: 3 # Number of input dimensions
+    hidden_dim: 128 # Output dimensionality of CDE
+    layer_dims: [128, 256, 512, 256]
+    atol: 0.00001 #adaptive solver absolute error tolerance
+    rtol: 0.001 #adaptive solver relative error tolerance
+    interpolation: "cubic"
+  readout:
+    type: "ivimnet"
+    input_dim: 128
+    output_dim: 1 # Number of output dimensions (if parallel networks are used, should be 1)
+    layer_dims: [ 128, 128, 128, 128 ] # Output dimensions of hidden layers
+    batch_norm: true # Use batch normalization
+    dropout: 0.1 # Dropout rate
+    parallel: true # Use parallel networks
+
+qmri_fit:
+  model: "IVIM"
+  simulation_method: "sigmoid"
+  parameter_ranges:
+    D: [ 0.0003, 0.0035 ]
+    Dp: [ 0.005, 0.1 ]  #[0.05, 0.1]
+    f: [ 0, 0.75 ]  #[0.03, 0.25]
+    S0: [ 0.9, 1.1 ]
+
+training:
+  model_checkpoint_interval: 10
+  early_stopping_threshold: 500
+  precursor_warmup: 0
+  batch_size: 32
+  epochs: 200
+  optimizer:
+    type: "adam"
+    learning_rate: 0.0001
+    individual_lrs: {}
+#      readout: 0.1
+    scheduler:
+      scheduler: "multistep"
+      milestones: [50, 80, 150, 200]
+      gamma: 0.5
+      verbose: false
+  loss:
+    MSE:
+      reduction: "none"
+      optimize: true
+  loss_scaling:
+    ivim_scaling: true
+    bval_scaling: false
+    sequence_scaling: true
+    bval_weighted_capped: false
+  ivim_masking: true
+  bval_masking: true
+  steps_per_epoch: 100
+  patch_size: 1
+  forward_padding: 0
+  excl_dim: 2 # Use null if you want 3d patches
+  parameter_maps: true # If true training is supervised, otherwise physics-informed
+  sample_bvals: [ 5, 17 ]
+  bval_norm: 0.01
+  multi_channel: true
+  loss_normalization: false
+  live_sampling: true # If true, data is generated on-the-fly
+
+validation:
+  validation_steps: 50
+  patch_size: 1
+  excl_dim: 2
+  batch_size: 32
+
+experiment:
+  target_folder: "./runs/"
+  save: true
+  name: "1D_Simulation_Supervised"
+  seed: 17
+  device: "gpu"
+

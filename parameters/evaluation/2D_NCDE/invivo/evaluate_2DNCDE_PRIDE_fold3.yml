@@ -1,0 +1,95 @@
+data:
+  in_vivo:
+    train:
+      - name: 'PRIDE_MRI1_fold3'
+        path: 'path/to/PRIDE/pride_niftis/MRI1/'
+        patient_ids: [22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+        qmri: 'IVIM'
+        dataloader: 'qmri.data_loading.ivim.load_ivim_data.load_ivim_subject'
+        load_non_predicted_parameters: false
+        mask: 
+          load_mask: true
+      - name: 'PRIDE_MRI2_fold3'
+        path: 'path/to/PRIDE/pride_niftis/MRI1/'
+        patient_ids: [24, 25, 26, 27, 28, 29, 31, 32, 33, 34]
+        qmri: 'IVIM'
+        dataloader: 'qmri.data_loading.ivim.load_ivim_data.load_ivim_subject'
+        load_non_predicted_parameters: false
+        mask: 
+          load_mask: true
+      - name: 'PRIDE_MRI3_fold3'
+        path: 'path/to/PRIDE/pride_niftis/MRI1/'
+        patient_ids: [22, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+        qmri: 'IVIM'
+        dataloader: 'qmri.data_loading.ivim.load_ivim_data.load_ivim_subject'
+        load_non_predicted_parameters: false
+        mask: 
+          load_mask: true
+  simulation:
+    train: []
+    validation: []
+    test: []
+  in_vivo_sim:
+    train: []
+    validation: []
+    test: []
+preprocessing:
+  utils.data_processing.processors.NormalizeSignals.NormalizeSignals:
+    processing_parameters:
+      xval_threshold: 0.01
+    inclusion_parameters:
+      include_type: [ 'in_vivo' ]
+      include_application: [ 'train' ]
+      include_study: [ "PRIDE_MRI1_fold3", "PRIDE_MRI2_fold3", "PRIDE_MRI3_fold3" ]
+  utils.data_processing.processors.ClipSignals.ClipSignals:
+    processing_parameters:
+      clip_min: 0
+      clip_max: 1.5
+    inclusion_parameters:
+      include_type: ['in_vivo', "simulation"]
+      include_application: ['train', 'validation', 'test']
+      include_study: ["PRIDE_MRI3_fold3", "PRIDE_MRI2_fold3", "PRIDE_MRI1_fold3"]
+  utils.data_processing.processors.SortSignalOnXval.SortSignalOnXval:
+    processing_parameters: { }
+    inclusion_parameters:
+      include_type: [ 'in_vivo' ]
+      include_application: [ 'train' ]
+      include_study: [ "PRIDE_MRI1_fold3", "PRIDE_MRI2_fold3", "PRIDE_MRI3_fold3" ]
+  utils.data_processing.processors.AverageSignalsOfEqualXvals.AverageSignalsOfEqualXvals:
+    processing_parameters: { }
+    inclusion_parameters:
+      include_type: [ 'in_vivo' ]
+      include_application: [ 'train' ]
+      include_study: [ "PRIDE_MRI1_fold3", "PRIDE_MRI2_fold3", "PRIDE_MRI3_fold3" ]
+  utils.data_processing.processors.NormalizeXvals.NormalizeXvals:
+    processing_parameters:
+      normalization_factor: 0.01
+    inclusion_parameters:
+      include_type: [ 'in_vivo' ]
+      include_application: [ 'train' ]
+      include_study: [ "PRIDE_MRI1_fold3", "PRIDE_MRI2_fold3", "PRIDE_MRI3_fold3" ]
+
+qmri_fit:
+  model: "IVIM"
+  simulation_method: "sigmoid"
+  parameter_ranges:
+    D: [ 0.0003, 0.0035 ]
+    Dp: [ 0.005, 0.1 ]  #[0.05, 0.1]
+    f: [ 0.05, 0.95 ]  #[0.03, 0.25]
+    S0: [ 0.9, 1.1 ]
+
+experiment:
+  path_to_run: "" # Which model to use
+  target_folder: "" # Where to save the parameter maps
+  save_name: "name.pckl" # Save name
+  device: "gpu"
+  tmp: false
+  tmp_unet: false
+  debug: false
+  save_per_scan: true
+
+visualization:
+  excl_dim: 2
+  patch_size: 0
+  batch_size: 1
+

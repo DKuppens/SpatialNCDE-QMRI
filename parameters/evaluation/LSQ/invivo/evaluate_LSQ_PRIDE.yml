@@ -1,0 +1,71 @@
+experiment:
+  name: 'evaluate_invivo_IVIM_LSQ_PRIDE'
+  target_folder: 'path/tp/Results/'
+
+data:
+  in_vivo:
+    train: []
+    validation: []
+    test: 
+      - name: 'PRIDE_MRI1'
+        path: 'path/to/PRIDE/pride_niftis/MRI1/'
+        patient_ids: [1, 3, 4, 5, 7, 8, 9, 12, 13, 17, 20, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 46, 47, 48, 50, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 65]
+        qmri: 'IVIM'
+        dataloader: 'qmri.data_loading.ivim.load_ivim_data.load_ivim_subject'
+        load_non_predicted_parameters: false
+        mask: 
+          load_mask: true
+      - name: 'PRIDE_MRI2'
+        path: 'path/to/PRIDE/pride_niftis/MRI2/'
+        patient_ids: [1, 3, 4, 5, 7, 8, 9, 12, 13, 17, 20, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 37, 38, 39, 40, 42, 43, 46, 47, 48, 50, 53, 54, 55, 56, 57, 58, 59, 60, 63, 65]
+        qmri: 'IVIM'
+        dataloader: 'qmri.data_loading.ivim.load_ivim_data.load_ivim_subject'
+        load_non_predicted_parameters: false
+        mask: 
+          load_mask: true
+      - name: 'PRIDE_MRI3'
+        path: 'path/to/PRIDE/pride_niftis/MRI3/'
+        patient_ids: [1, 3, 4, 5, 7, 8, 9, 12, 13, 17, 20, 22, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 42, 43, 46, 47, 48, 50, 53, 54, 55, 56, 57, 59, 60, 63, 64, 65]
+        qmri: 'IVIM'
+        dataloader: 'qmri.data_loading.ivim.load_ivim_data.load_ivim_subject'
+        load_non_predicted_parameters: false
+        mask: 
+          load_mask: true
+  simulation:
+    train: []
+    validation: []
+    test: []
+
+preprocessing:
+  - utils.data_processing.processors.NormalizeSignals.NormalizeSignals:
+      processing_parameters:
+        xval_threshold: 0.01
+  - utils.data_processing.processors.ClipSignals.ClipSignals:
+      processing_parameters:
+        clip_min: 0
+        clip_max: 1.5
+  - utils.data_processing.processors.SortSignalOnXval.SortSignalOnXval:
+      processing_parameters: {}
+  - utils.data_processing.processors.AverageSignalsOfEqualXvals.AverageSignalsOfEqualXvals:
+      processing_parameters: {}
+
+model:
+  family: 'LSQ'
+  prediction_function: 'models.classical_fitting.LSQ.prediction.prediction'
+
+qmri_fit:
+  model: 'IVIM'
+  mapping_method: 'sigmoid'
+  parameter_ranges:
+    D: [ 0.0003, 0.0035 ]
+    Dp: [ 0.005, 0.1 ]  #[0.05, 0.1]
+    f: [ 0.05, 0.95 ]  #[0.03, 0.25]
+    S0: [ 0.9, 1.1 ]
+
+test:
+  batch_size: 32
+
+visualization: 
+  qmri.visualization.visualization_functions.store_images_as_nii: { }
+
+metrics: {}

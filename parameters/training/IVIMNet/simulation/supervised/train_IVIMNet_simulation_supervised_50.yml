@@ -1,0 +1,380 @@
+data:
+  simulation:
+    train:
+      - name: "simulation_SNR5"
+        weighted: # Defines the ratio of the shared and individual parameter maps
+          shared_coeff_weight: 1
+          param_coeff_weight: 0
+        binning:
+          n_bins: [ 3, 5 ] # Number of bins to divide the perlin map into
+          mix_bins: true # Whether the bins should get assigned a random range
+          method: "perlin" # If replace, replaces the values in the bin with the uniform samples, otherwise it scales them with the drawn samples
+          bin_ranges: # the ranges to draw the new values from
+            - low: 0.0
+              high: 0.25
+            - low: 0.15
+              high: 0.45
+            - low: 0.35
+              high: 0.65
+            - low: 0.55
+              high: 0.85
+            - low: 0.75
+              high: 1.0
+          bin_distribution:
+            D: null
+            Dp: null
+            S0: null
+            f: [ 0.225, 0.225, 0.225, 0.225 , 0.1 ]
+        patches: true
+        patch_size: [ 48, 48 ] # Size of the patch to generate
+        res: [ 6, 6 ] # Scale of the perlin noise to generate NOTE: each entry in patch_size should be divisible by the repsective entry in res
+        qmri: "IVIM"
+        SNR: [ 5, 10 ]
+        samples: 100
+        fixed: true
+        bvalues: [0, 1, 5, 10, 20, 50, 100, 400, 700]
+        simulation_method: "sigmoid"
+        parameter_ranges:
+          D: [ 0.0003, 0.0035 ]
+          Dp: [ 0.005, 0.1 ]
+          f: [ 0, 0.75 ]
+          S0: [ 0.9, 1.1 ]
+        structured:
+          # nb patients equal to number of samples, number samples equals 1
+          nb_patients: 100
+          samples_per_patient: 1
+          sort_on_xvals: true
+          sort_on_SNR: true
+      - name: "simulation_SNR10"
+        weighted: # Defines the ratio of the shared and individual parameter maps
+          shared_coeff_weight: 1
+          param_coeff_weight: 0
+        binning:
+          n_bins: [ 3, 5 ] # Number of bins to divide the perlin map into
+          mix_bins: true # Whether the bins should get assigned a random range
+          method: "perlin" # If replace, replaces the values in the bin with the uniform samples, otherwise it scales them with the drawn samples
+          bin_ranges: # the ranges to draw the new values from
+            - low: 0.0
+              high: 0.25
+            - low: 0.15
+              high: 0.45
+            - low: 0.35
+              high: 0.65
+            - low: 0.55
+              high: 0.85
+            - low: 0.75
+              high: 1.0
+          bin_distribution:
+            D: null
+            Dp: null
+            S0: null
+            f: [ 0.225, 0.225, 0.225, 0.225 , 0.1 ]
+        patches: true
+        patch_size: [ 48, 48 ] # Size of the patch to generate
+        res: [ 6, 6 ] # Scale of the perlin noise to generate NOTE: each entry in patch_size should be divisible by the repsective entry in res
+        qmri: "IVIM"
+        SNR: [ 10, 20 ]
+        samples: 100
+        fixed: true
+        bvalues: [0, 1, 5, 10, 20, 50, 100, 400, 700]
+        simulation_method: "sigmoid"
+        parameter_ranges:
+          D: [ 0.0003, 0.0035 ]
+          Dp: [ 0.005, 0.1 ]
+          f: [ 0, 0.75 ]
+          S0: [ 0.9, 1.1 ]
+        structured:
+          # nb patients equal to number of samples, number samples equals 1
+          nb_patients: 100
+          samples_per_patient: 1
+          sort_on_xvals: true
+          sort_on_SNR: true
+      - name: "simulation_SNR20"
+        weighted: # Defines the ratio of the shared and individual parameter maps
+          shared_coeff_weight: 1
+          param_coeff_weight: 0
+        binning:
+          n_bins: [ 3, 5 ] # Number of bins to divide the perlin map into
+          mix_bins: true # Whether the bins should get assigned a random range
+          method: "perlin" # If replace, replaces the values in the bin with the uniform samples, otherwise it scales them with the drawn samples
+          bin_ranges: # the ranges to draw the new values from
+            - low: 0.0
+              high: 0.25
+            - low: 0.15
+              high: 0.45
+            - low: 0.35
+              high: 0.65
+            - low: 0.55
+              high: 0.85
+            - low: 0.75
+              high: 1.0
+          bin_distribution:
+            D: null
+            Dp: null
+            S0: null
+            f: [ 0.225, 0.225, 0.225, 0.225 , 0.1 ]
+        patches: true
+        patch_size: [ 48, 48 ] # Size of the patch to generate
+        res: [ 6, 6 ] # Scale of the perlin noise to generate NOTE: each entry in patch_size should be divisible by the repsective entry in res
+        qmri: "IVIM"
+        SNR: [ 20, 30 ]
+        samples: 100
+        fixed: true
+        bvalues: [0, 1, 5, 10, 20, 50, 100, 400, 700]
+        simulation_method: "sigmoid"
+        parameter_ranges:
+          D: [ 0.0003, 0.0035 ]
+          Dp: [ 0.005, 0.1 ]
+          f: [ 0, 0.75 ]
+          S0: [ 0.9, 1.1 ]
+        structured:
+          # nb patients equal to number of samples, number samples equals 1
+          nb_patients: 100
+          samples_per_patient: 1
+          sort_on_xvals: true
+          sort_on_SNR: true
+      - name: "simulation_SNR30"
+        weighted: # Defines the ratio of the shared and individual parameter maps
+          shared_coeff_weight: 1
+          param_coeff_weight: 0
+        binning:
+          n_bins: [ 3, 5 ] # Number of bins to divide the perlin map into
+          mix_bins: true # Whether the bins should get assigned a random range
+          method: "perlin" # If replace, replaces the values in the bin with the uniform samples, otherwise it scales them with the drawn samples
+          bin_ranges: # the ranges to draw the new values from
+            - low: 0.0
+              high: 0.25
+            - low: 0.15
+              high: 0.45
+            - low: 0.35
+              high: 0.65
+            - low: 0.55
+              high: 0.85
+            - low: 0.75
+              high: 1.0
+          bin_distribution:
+            D: null
+            Dp: null
+            S0: null
+            f: [ 0.225, 0.225, 0.225, 0.225 , 0.1 ]
+        patches: true
+        patch_size: [ 48, 48 ] # Size of the patch to generate
+        res: [ 6, 6 ] # Scale of the perlin noise to generate NOTE: each entry in patch_size should be divisible by the repsective entry in res
+        qmri: "IVIM"
+        SNR: [ 30, 40 ]
+        samples: 100
+        fixed: true
+        bvalues: [0, 1, 5, 10, 20, 50, 100, 400, 700]
+        simulation_method: "sigmoid"
+        parameter_ranges:
+          D: [ 0.0003, 0.0035 ]
+          Dp: [ 0.005, 0.1 ]
+          f: [ 0, 0.75 ]
+          S0: [ 0.9, 1.1 ]
+        structured:
+          # nb patients equal to number of samples, number samples equals 1
+          nb_patients: 100
+          samples_per_patient: 1
+          sort_on_xvals: true
+          sort_on_SNR: true
+      - name: "simulation_SNR40"
+        weighted: # Defines the ratio of the shared and individual parameter maps
+          shared_coeff_weight: 1
+          param_coeff_weight: 0
+        binning:
+          n_bins: [ 3, 5 ] # Number of bins to divide the perlin map into
+          mix_bins: true # Whether the bins should get assigned a random range
+          method: "perlin" # If replace, replaces the values in the bin with the uniform samples, otherwise it scales them with the drawn samples
+          bin_ranges: # the ranges to draw the new values from
+            - low: 0.0
+              high: 0.25
+            - low: 0.15
+              high: 0.45
+            - low: 0.35
+              high: 0.65
+            - low: 0.55
+              high: 0.85
+            - low: 0.75
+              high: 1.0
+          bin_distribution:
+            D: null
+            Dp: null
+            S0: null
+            f: [ 0.225, 0.225, 0.225, 0.225 , 0.1 ]
+        patches: true
+        patch_size: [ 48, 48 ] # Size of the patch to generate
+        res: [ 6, 6 ] # Scale of the perlin noise to generate NOTE: each entry in patch_size should be divisible by the repsective entry in res
+        qmri: "IVIM"
+        SNR: [ 40, 50 ]
+        samples: 100
+        fixed: true
+        bvalues: [0, 1, 5, 10, 20, 50, 100, 400, 700]
+        simulation_method: "sigmoid"
+        parameter_ranges:
+          D: [ 0.0003, 0.0035 ]
+          Dp: [ 0.005, 0.1 ]
+          f: [ 0, 0.75 ]
+          S0: [ 0.9, 1.1 ]
+        structured:
+          # nb patients equal to number of samples, number samples equals 1
+          nb_patients: 100
+          samples_per_patient: 1
+          sort_on_xvals: true
+          sort_on_SNR: true
+    validation:
+      - name: "simulation_Val"
+        weighted: # Defines the ratio of the shared and individual parameter maps
+          shared_coeff_weight: 1
+          param_coeff_weight: 0
+        binning:
+          n_bins: [3, 5] # Number of bins to divide the perlin map into
+          mix_bins: true # Whether the bins should get assigned a random range
+          method: "perlin" # If replace, replaces the values in the bin with the uniform samples, otherwise it scales them with the drawn samples
+          bin_ranges: # the ranges to draw the new values from
+            - low: 0.0
+              high: 0.25
+            - low: 0.15
+              high: 0.45
+            - low: 0.35
+              high: 0.65
+            - low: 0.55
+              high: 0.85
+            - low: 0.75
+              high: 1.0
+          bin_distribution:
+            D: null
+            Dp: null
+            S0: null
+            f: [ 0.225, 0.225, 0.225, 0.225 , 0.1 ]
+        patches: true
+        patch_size: [ 48, 48 ] # Size of the patch to generate
+        res: [ 6, 6 ] # Scale of the perlin noise to generate NOTE: each entry in patch_size should be divisible by the repsective entry in res
+        qmri: "IVIM"
+        SNR: [ 20, 50 ]
+        samples: 100
+        fixed: true
+        bvalues: [0, 1, 5, 10, 20, 50, 100, 400, 700]
+        simulation_method: "sigmoid"
+        parameter_ranges:
+          D: [ 0.0003, 0.0035 ]
+          Dp: [ 0.005, 0.1 ]
+          f: [ 0, 0.75 ]
+          S0: [ 0.9, 1.1 ]
+        structured:
+          # nb patients equal to number of samples, number samples equals 1
+          nb_patients: 100
+          samples_per_patient: 1
+          sort_on_xvals: true
+          sort_on_SNR: true
+    test: []
+  in_vivo:
+    train: []
+    validation: []
+    test: []
+  in_vivo_sim:
+    train: []
+    validation: []
+    test: []
+preprocessing:
+  utils.data_processing.processors.NormalizeSignals.NormalizeSignals:
+    processing_parameters:
+      xval_threshold: 0.01
+    inclusion_parameters:
+      include_type: ['simulation']
+      include_application: ['train', 'validation', 'test']
+      include_study: ["simulation_SNR5", "simulation_SNR10", "simulation_SNR20", "simulation_SNR30", "simulation_SNR40", "simulation_Val"]
+  utils.data_processing.processors.NormalizeXvals.NormalizeXvals:
+    processing_parameters:
+      normalization_factor: 0.01 # Needs to be the same as norm factor in signal curation and training component
+    inclusion_parameters:
+      include_type: [ 'simulation' ]
+      include_application: [ 'train', 'validation', 'test' ]
+      include_study: ["simulation_SNR5", "simulation_SNR10", "simulation_SNR20", "simulation_SNR30", "simulation_SNR40", "simulation_Val"]
+  utils.data_processing.processors.SortSignalOnXval.SortSignalOnXval:
+    processing_parameters: {}
+    inclusion_parameters:
+      include_type: [ 'simulation' ]
+      include_application: [ 'train', 'validation', 'test' ]
+      include_study: ["simulation_SNR5", "simulation_SNR10", "simulation_SNR20", "simulation_SNR30", "simulation_SNR40", "simulation_Val"]
+#  utils.data_processing.processors.AverageSignalsOfEqualXvals.AverageSignalsOfEqualXvals:
+#    processing_parameters: {}
+#    inclusion_parameters:
+#      include_type: [ 'simulation' ]
+#      include_application: [ 'train', 'validation', 'test' ]
+#      include_study: ["simulation_SNR5", "simulation_SNR10", "simulation_SNR20", "simulation_SNR30", "simulation_SNR40", "simulation_Val"]
+  utils.data_processing.processors.SignalCuration.SignalCuration:
+    processing_parameters:
+      qmri_application: 'IVIM'
+      xval_norm: 0.01 # Needs to be the same as norm factor in bval norm and training component
+    inclusion_parameters:
+      include_type: [ 'simulation' ]
+      include_application: [ 'train', 'validation', 'test' ]
+      include_study: ["simulation_SNR5", "simulation_SNR10", "simulation_SNR20", "simulation_SNR30", "simulation_SNR40", "simulation_Val"]
+
+qmri_fit:
+  model: "IVIM"
+  simulation_method: "sigmoid"
+  parameter_ranges:
+    D: [0.0003, 0.0035]
+    Dp: [0.005, 0.1]
+    f: [0, 0.75]
+    S0: [0.9, 1.1]
+
+model:
+  family: "ivimnet" #'1dNCDE'
+  dimensions: 1
+  input_dim: 9
+  output_dim: 1
+  layer_dims: [128, 128, 128]
+  batch_norm: true
+  dropout: 0.1
+  parallel: true
+  pretrained: false
+
+training:
+  sensitivity_weighted: false
+  intensity_weighted: false
+  parameter_loss_fraction: 0
+  model_checkpoint_interval: 10
+  early_stopping_threshold: 750
+  batch_size: 32
+  epochs: 750
+  steps_per_epoch: 100
+  precursor_warmup: 0
+  alternate_training: false
+  optimizer:
+    type: 'Adam'
+    learning_rate: .00003
+    scheduler: null
+  loss:
+    MSE:
+      reduction: "none"
+      optimize: true
+  loss_scaling:
+    ivim_scaling: false
+    bval_scaling: false
+    sequence_scaling: false
+  ivim_masking: false
+  bval_masking: false
+  bval_norm: 0.01
+  patch_size: 1
+  excl_dim: 2
+  sample_bvals: [  ]
+  parameter_maps: true
+  forward_padding: 0
+  multi_channel: false
+  live_sampling: false
+
+validation:
+  validation_steps: 50
+  batch_size: 32
+  patch_size: 1
+  excl_dim: 2
+
+experiment:
+  name: 'IVIMNet_Simulation_supervised_50'
+  target_folder: "./runs/"
+  save: true
+  device: "gpu"
+  seed: 42
+
