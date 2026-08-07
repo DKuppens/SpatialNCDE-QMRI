@@ -187,7 +187,7 @@ data:
         - 0.9
         - 1.1
       structured:
-        nb_patients: 1000
+        nb_patients: 1
         samples_per_patient: 1
         sort_on_xvals: true
         sort_on_SNR: true
