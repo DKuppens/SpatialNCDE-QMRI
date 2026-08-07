@@ -1,5 +1,5 @@
 experiment:
-  target_folder: ./runs/
+  target_folder: ./runs
   name: spatial_ncde_demo
   save: true
   seed: 1994
@@ -64,8 +64,8 @@ training:
   early_stopping_threshold: 100
   precursor_warmup: 0
   batch_size: 32
-  epochs: 500
-  steps_per_epoch: 100
+  epochs: 10
+  steps_per_epoch: 2
   patch_size: 16
   forward_padding: 4
   excl_dim: 2
@@ -97,7 +97,7 @@ training:
     bval_weighting_capped: false
   metrics: {}
 validation:
-  validation_steps: 100
+  validation_steps: 2
   patch_size: 16
   excl_dim: 2
   batch_size: 8

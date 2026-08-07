@@ -1,6 +1,6 @@
 import torch
 
-from models.NCDE.NCDE import NeuralCDE, ConvolutionalReadout
+from models.NCDE.NCDE import NeuralCDE
 from models.NN.NN import NN
 from models.SpatialNCDE.SpatialNCDE import SNCDE
 from models.SpatialNCDE.NCDE import NCDE

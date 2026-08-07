@@ -222,7 +222,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--parameterfile", type=str,
-                        default="parameters/parameterfile_train.yaml",
+                        default="parameters/demo/parameterfile_train.yaml",
                         help="Path to parameterfile")
 
     parser.add_argument("--seed", type=int,

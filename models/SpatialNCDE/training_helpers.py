@@ -1,7 +1,6 @@
 import torch
 import numpy as np
 import os
-from pytorch_msssim import SSIM
 import torch.nn.functional as F
 
 def init_scheduler(params, optimizer):
@@ -70,8 +69,6 @@ def get_criterion(params: dict, device):
             loss_module = torch.nn.MSELoss
         elif loss_func.lower() == "rmse":
             loss_module = torch.nn.MSELoss
-        elif loss_func.lower() == "ssim":
-            loss_module = SSIM
         elif loss_func.lower() == "mae":
             loss_module = torch.nn.L1Loss
         elif loss_func.lower() == "kl":
